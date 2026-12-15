@@ -5,78 +5,34 @@
 
 
 @section('content')
-    {{-- นำเข้าฟอนต์แนวรายงานสืบสวน/พิมพ์ดีด และฟอนต์อ่านง่ายจาก Google Fonts --}}
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
     <style>
-        /* พื้นหลังโทนห้องสืบสวนมืดขรึม (Noir / Midnight Slate) */
-        body {
-            background-color: #0b0f19;
-            background-image:
-                radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0f19 75%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 30px 30px, 30px 30px;
-            color: #e2e8f0;
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            margin: 0;
-            padding: 20px;
-        }
-
-        /* ตกแต่งปุ่มเมนูด้านบน (หน้าแรก / เพิ่มสินค้า) ให้เหมือนป้ายแฟ้มคดี/เทปเหลือง */
-        body a {
-            display: inline-block;
-            color: #facc15 !important;
-            text-decoration: none !important;
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            font-weight: 600;
-            font-size: 15px;
-            padding: 10px 20px;
-            margin: 5px 8px 15px 0;
-            background-color: #111827;
-            border: 1px solid #854d0e;
-            border-left: 4px solid #eab308;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-            transition: all 0.25s ease;
-            letter-spacing: 0.3px;
-        }
-
-        body a:hover {
-            background-color: #eab308;
-            color: #090d16 !important;
-            border-color: #fef08a;
-            box-shadow: 0 0 18px rgba(234, 179, 8, 0.5);
-            transform: translateY(-2px);
-        }
-
-        /* ตกแต่งตารางให้ดูเหมือนตารางหลักฐานในแฟ้มคดีลับ (Evidence Log) */
+        /* ตกแต่งตารางให้ดูเป็นการ์ดสีขาวสะอาดตา เข้าชุดกับหน้าฟอร์ม */
         table {
             width: 90%;
             max-width: 1100px;
-            margin: 30px auto;
+            margin: 40px auto;
             border-collapse: collapse;
-            background-color: #111827;
-            border-radius: 12px;
+            background-color: #ffffff;
+            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #334155;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(234, 179, 8, 0.15);
-            font-family: 'IBM Plex Sans Thai', sans-serif;
+            border: none;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            font-family: 'Sarabun', sans-serif;
         }
 
-        /* ตกแต่งส่วนหัวตาราง (Header) สไตล์แถบเทปกั้นที่เกิดเหตุ */
+
+        /* ตกแต่งส่วนหัวตาราง (Header) */
         table th {
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            color: #facc15;
-            font-weight: 700;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-weight: 600;
             font-size: 15px;
             text-align: left;
-            padding: 18px 20px;
+            padding: 16px 20px;
             border: none;
-            border-bottom: 2px solid #eab308;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
+
 
         /* จัดกึ่งกลางคอลัมน์รหัสและรูปภาพ */
         table th:first-child,
@@ -86,69 +42,65 @@
             text-align: center;
         }
 
+
         /* ตกแต่งช่องข้อมูลแต่ละแถว */
         table td {
             padding: 16px 20px;
-            color: #cbd5e1;
+            color: #334155;
             font-size: 15px;
             border: none;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
         }
 
-        /* สลับสีพื้นหลังแถวคู่บางๆ และเพิ่มเอฟเฟกต์ไฮไลต์ไฟฉายส่องหลักฐานตอนชี้ */
+
+        /* สลับสีพื้นหลังแถวคู่บางๆ และเพิ่มเอฟเฟกต์ตอนเอาเมาส์ชี้ */
         table tr:nth-child(even) {
-            background-color: #151e32;
+            background-color: #f8fafc;
         }
 
+
         table tr:hover td {
-            background-color: rgba(234, 179, 8, 0.08);
-            color: #f8fafc;
+            background-color: #ecfdf5;
             transition: background-color 0.2s ease;
         }
 
-        /* เน้นคอลัมน์รหัสสินค้าให้เหมือนรหัสวัตถุพยาน (Case ID) */
+
+        /* เน้นคอลัมน์รหัสสินค้าให้ดูเหมือนป้าย Badge */
         table td:first-child {
-            font-family: 'Space Mono', monospace;
             font-weight: 700;
-            color: #eab308;
-            font-size: 15px;
+            color: #059669;
         }
 
-        /* เน้นตัวหนาให้ชื่อสินค้า */
+
+        /* เน้นตัวหนาให้ชื่อสินค้าและราคา */
         table td:nth-child(2) {
             font-weight: 600;
-            color: #f1f5f9;
-            font-size: 16px;
+            color: #0f172a;
         }
 
-        /* เน้นคอลัมน์ราคาด้วยโทนสีฟ้าเรดาร์สืบสวน */
+
         table td:nth-child(3) {
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            color: #38bdf8;
+            font-weight: 600;
+            color: #10b981;
             white-space: nowrap;
         }
 
-        /* ตกแต่งรูปภาพสินค้าให้เหมือนภาพถ่ายหลักฐานโพลารอยด์/แฟ้มคดี */
+
+        /* ตกแต่งรูปภาพสินค้าให้ขอบมนและขยายเล็กน้อยเมื่อชี้ */
         table td img {
             width: 110px;
             height: 110px;
             object-fit: cover;
-            border-radius: 6px;
-            border: 2px solid #475569;
-            padding: 3px;
-            background-color: #0f172a;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-            filter: contrast(105%) saturate(85%);
-            transition: all 0.25s ease;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
         }
 
+
         table td img:hover {
-            transform: scale(1.08);
-            border-color: #eab308;
-            filter: contrast(110%) saturate(105%);
-            box-shadow: 0 0 15px rgba(234, 179, 8, 0.45);
+            transform: scale(1.06);
         }
     </style>
 

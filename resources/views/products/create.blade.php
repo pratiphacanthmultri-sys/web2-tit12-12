@@ -5,7 +5,7 @@
 
 
 @section('content')
-    <form action="{{ route('products.store') }}" method="= post">
+    <form action="{{ route('products.store') }}" method=" post">
         @csrf
         <label for="">ชื่อสินค้า</label>
         <input type="text" name="name">
